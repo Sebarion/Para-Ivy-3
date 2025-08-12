@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para ti 💌</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      background: #ffccd5;
+    }
+
+    /* Fondo animado de corazones */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 6s infinite ease-in;
+    }
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-800px) rotate(45deg); opacity: 0; }
+    }
+
+    /* Carta */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botón */
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #ff4d7a;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255,77,122,0.4);
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #ff78a0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Corazones -->
+  <div id="hearts"></div>
+
+  <!-- Carta -->
+  <div class="card">
+    <h1>Para la persona más especial 💖</h1>
+    <p>
+     Eres la razón por la que sonrío todos los días.  
+Este pequeño rincón es solo para recordarte lo mucho que te amo. 💕  
+Con todo mi amor,
+~Sebastian :)
+
+    </p>
+    <button id="playMusicBtn">▶ Reproducir música</button>
+    <div style="display:none;">
+      <div id="player"></div>
+    </div>
+  </div>
+
+  <!-- Script de corazones aleatorios -->
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      document.getElementById('hearts').appendChild(heart);
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 300);
+  </script>
+
+  <!-- Script oficial de la API de YouTube -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    let player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        height: '0',
+        width: '0',
+        videoId: '6a1H5DUy7Kw', // "Something Stupid"
+        playerVars: {
+          'playsinline': 1,
+          'loop': 1,
+          'playlist': '6a1H5DUy7Kw'
+        }
+      });
+    }
+    document.getElementById('playMusicBtn').addEventListener('click', () => {
+      if (player && player.playVideo) {
+        player.playVideo();
+      }
+      document.getElementById('playMusicBtn').textContent = '🎵 Música sonando...';
+      document.getElementById('playMusicBtn').disabled = true;
+    });
+  </script>
+
+</body>
+</html>
